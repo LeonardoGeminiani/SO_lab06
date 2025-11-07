@@ -144,10 +144,24 @@ public final class UseListsAndMaps {
          * Oceania -> 38,304,000
          */
 
-        
+        Map<String,Long> map = Map.of(
+            "Africa" , 1_110_635_000l,
+            "America" , 972_005_000l,
+            "Antarctica" , 0l,
+            "Asia" , 4_298_723_000l,
+            "Europe" , 742_452_000l,
+            "Oceania" , 38_304_000l
+        );
 
         /*
          * 8) Compute the population of the world
          */
+
+        long world_poulation = 0l;
+        for(var x: map.entrySet()){
+            world_poulation = world_poulation + x.getValue();
+        }
+
+        System.err.println("World Population: " + world_poulation);
     }
 }
