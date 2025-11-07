@@ -48,6 +48,15 @@ public final class UseArithmeticService {
          * This method should re-try to send message to the provided server, catching all IOExceptions,
          * until it succeeds.
          */
+
+        while (true) {
+            try{
+                server.sendData(message);
+                return;
+            } catch (Exception e) {
+                System.err.println("server failed to send data...");
+            }
+        }
     }
 
     private static String retryReceiveOnNetworkError(final NetworkComponent server) {
@@ -55,7 +64,15 @@ public final class UseArithmeticService {
          * This method should re-try to retrieve information from the provided server, catching all IOExceptions,
          * until it succeeds.
          */
-        return null;
+
+        while (true) {
+            try{
+                String s = server.receiveResponse();
+                return s;
+            } catch (Exception e) {
+                System.err.println("server failed to receive response...");
+            }
+        }
     }
 
     private static void assertEqualsAsDouble(final String expected, final String actual) {
